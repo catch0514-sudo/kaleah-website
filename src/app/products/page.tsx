@@ -22,7 +22,7 @@ function ProductsContent() {
 
   const categories = [
     { id: 'tea-oil', name: '精品山茶油', icon: '🌿', count: '6个规格' },
-    { id: 'tea-cake', name: '特色茶点', icon: '🥧', count: '9种规格' },
+    { id: 'tea-cake', name: '特色茶点', icon: '🥧', count: '10种规格' },
     { id: 'grain', name: '东北粮品', icon: '🌾', count: '5种规格' },
   ];
 
@@ -218,17 +218,6 @@ function ProductsContent() {
         features: ['袋装', '净素', '椒盐味', '一级冷榨山茶油制作'],
         image: 'https://yvyzthggbavfpdgkrrlb.supabase.co/storage/v1/object/public/Product/Teacake/D3.jpg',
       },
-      {
-        id: 19,
-        name: '山茶油黄精枸杞 - 心茶饼',
-        category: '特色茶点 · 袋装',
-        subCategory: 'bag',
-        price: '¥ 35.80',
-        specs: '200g · 黄精枸杞',
-        description: '药食同源，草本香味，适合探望长辈伴手礼',
-        features: ['药食同源', '净素', '味黄精枸杞, '一级冷榨山茶油制作'],
-        image: 'https://yvyzthggbavfpdgkrrlb.supabase.co/storage/v1/object/public/Product/Teacake/03.png',
-      },
     ],
     'grain': [
       {
@@ -280,7 +269,7 @@ function ProductsContent() {
         name: '古龙小米',
         category: '东北粮品',
         subCategory: 'millet',
-        price: '¥ 68',
+        price: '¥ 98',
         specs: '4kg · 礼盒装',
         description: '来自古龙特色产区，精美礼盒装，适合商务馈赠或家庭珍藏',
         features: ['古龙产区', '礼盒包装', '醇香糯滑', '营养丰富'],
