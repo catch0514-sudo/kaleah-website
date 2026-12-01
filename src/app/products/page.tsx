@@ -218,6 +218,17 @@ function ProductsContent() {
         features: ['袋装', '净素', '椒盐味', '一级冷榨山茶油制作'],
         image: 'https://yvyzthggbavfpdgkrrlb.supabase.co/storage/v1/object/public/Product/Teacake/D3.jpg',
       },
+      {
+        id: 19,
+        name: '山茶油黄精枸杞 - 心茶饼',
+        category: '特色茶点 · 袋装',
+        subCategory: 'bag',
+        price: '¥ 35.80',
+        specs: '200g · 黄精枸杞',
+        description: '药食同源，草本香味，适合探望长辈伴手礼',
+        features: ['药食同源', '净素', '黄精枸杞味', '一级冷榨山茶油制作'],
+        image: 'https://yvyzthggbavfpdgkrrlb.supabase.co/storage/v1/object/public/Product/Teacake/03.png',
+      },
     ],
     'grain': [
       {
