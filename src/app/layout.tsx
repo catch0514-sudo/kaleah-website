@@ -25,9 +25,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: '科栎雅 KALEAH' }],
   generator: 'Next.js',
-  // icons: {
-  //   icon: '',
-  // },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png', sizes: '32x32' },
+    ],
+    apple: '/apple-icon.png',
+  },
   openGraph: {
     title: '科栎雅 KALEAH | 源自天然，臻于品质',
     description:
