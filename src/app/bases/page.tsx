@@ -1,5 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { MapPin, Droplets, Sun, Mountain, Wind } from 'lucide-react';
+import Image from 'next/image';
 
 export const metadata = {
   title: '生态基地',
@@ -11,11 +12,16 @@ export default function BasesPage() {
     <div className="flex flex-col">
       {/* Hero Section - 完整展示背景图 */}
       <section className="relative w-full">
-        <img
-          src="/bases/hero-bg.jpg"
-          alt="生态基地"
-          className="w-full h-auto block"
-        />
+        <div className="relative w-full" style={{ aspectRatio: '1920 / 694' }}>
+          <Image
+            src="/bases/hero-bg.jpg"
+            alt="生态基地"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
         {/* 渐变遮罩 */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent"></div>
         {/* 文字内容 - 垂直居中 */}
@@ -40,22 +46,34 @@ export default function BasesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
               {/* 图片 */}
               <div className="space-y-4">
-                <img
-                  src="/bases/base-sanqingshan.jpg"
-                  alt="江西三清山山茶油生态园"
-                  className="w-full h-80 object-cover rounded-2xl"
-                />
+                <div className="relative w-full h-80">
+                  <Image
+                    src="/bases/base-sanqingshan.jpg"
+                    alt="江西三清山山茶油生态园"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover rounded-2xl"
+                  />
+                </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <img
-                    src="/bases/sanqingshan-2.jpg"
-                    alt="山茶油果实"
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
-                  <img
-                    src="/bases/sanqingshan-3.jpg"
-                    alt="山茶油冷压榨工艺"
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
+                  <div className="relative w-full h-40">
+                    <Image
+                      src="/bases/sanqingshan-2.jpg"
+                      alt="山茶油果实"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
+                  <div className="relative w-full h-40">
+                    <Image
+                      src="/bases/sanqingshan-3.jpg"
+                      alt="山茶油冷压榨工艺"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -184,22 +202,34 @@ export default function BasesPage() {
 
               {/* 图片 */}
               <div className="space-y-4 order-1 lg:order-2">
-                <img
-                  src="/bases/base-songyuan.jpg"
-                  alt="东北松原大米基地"
-                  className="w-full h-80 object-cover rounded-2xl"
-                />
+                <div className="relative w-full h-80">
+                  <Image
+                    src="/bases/base-songyuan.jpg"
+                    alt="东北松原大米基地"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover rounded-2xl"
+                  />
+                </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <img
-                    src="/bases/songyuan-2.jpg"
-                    alt="东北大米特写"
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
-                  <img
-                    src="/bases/songyuan-3.jpg"
-                    alt="松花江灌溉稻田"
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
+                  <div className="relative w-full h-40">
+                    <Image
+                      src="/bases/songyuan-2.jpg"
+                      alt="东北大米特写"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
+                  <div className="relative w-full h-40">
+                    <Image
+                      src="/bases/songyuan-3.jpg"
+                      alt="松花江灌溉稻田"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -214,22 +244,34 @@ export default function BasesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
               {/* 图片 */}
               <div className="space-y-4">
-                <img
-                  src="/bases/base-gulong.jpg"
-                  alt="东北古龙小米基地"
-                  className="w-full h-80 object-cover rounded-2xl"
-                />
+                <div className="relative w-full h-80">
+                  <Image
+                    src="/bases/base-gulong.jpg"
+                    alt="东北古龙小米基地"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover rounded-2xl"
+                  />
+                </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <img
-                    src="/bases/gulong-2.jpg"
-                    alt="古龙小米特写"
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
-                  <img
-                    src="/bases/gulong-3.jpg"
-                    alt="传统小米粥"
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
+                  <div className="relative w-full h-40">
+                    <Image
+                      src="/bases/gulong-2.jpg"
+                      alt="古龙小米特写"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
+                  <div className="relative w-full h-40">
+                    <Image
+                      src="/bases/gulong-3.jpg"
+                      alt="传统小米粥"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
 
