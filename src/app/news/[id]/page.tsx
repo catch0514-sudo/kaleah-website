@@ -1,236 +1,166 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Calendar, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getSupabaseClient } from '@/storage/database/supabase-client';
+import Image from 'next/image';
+import { ArrowLeft, Calendar, User } from 'lucide-react';
+import NewsArticleBody from '@/components/news-article-body';
+import { getArticleById, getRelatedArticles } from '@/lib/news-data';
 
-interface NewsItem {
-  id: number;
-  title: string;
-  category: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  image: string;
-  content: string;
-  tag_color: string;
+interface NewsDetailPageProps {
+  params: Promise<{ id: string }>;
 }
 
-interface RelatedNewsItem {
-  id: number;
-  title: string;
-  category: string;
-  date: string;
-  excerpt: string;
-  image: string;
-  tag_color: string;
-}
-
-// 简易 HTML 消毒：移除脚本、iframe、事件处理器等危险内容，保留基本排版标签
-function sanitizeHtml(html: string): string {
-  if (!html) return '';
-  return html
-    // 移除 <script>...</script>
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    // 移除 <style>...</style>（保留文本内容）
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
-    // 移除 iframe / object / embed / video / audio
-    .replace(/<\/?(iframe|object|embed|video|audio)\b[^>]*>/gi, '')
-    // 移除 on* 事件属性
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    // 移除 javascript: 协议链接
-    .replace(/\s(href|src)\s*=\s*("javascript:[^"]*"|'javascript:[^']*')/gi, '')
-    // 移除 <link> 标签
-    .replace(/<link\b[^>]*>/gi, '')
-    // 移除 <meta> 标签
-    .replace(/<meta\b[^>]*>/gi, '');
-}
-
-// 获取新闻详情 - 直接查询数据库
-async function getNewsById(id: string): Promise<NewsItem | null> {
-  try {
-    const client = getSupabaseClient();
-    const { data, error } = await client
-      .from('news')
-      .select('*')
-      .eq('id', id)
-      .eq('is_published', true)
-      .single();
-
-    if (error || !data) {
-      return null;
-    }
-    return data;
-  } catch (error) {
-    console.error('获取新闻详情失败:', error);
-    return null;
-  }
-}
-
-// 获取相关新闻 - 直接查询数据库
-async function getRelatedNews(currentId: string): Promise<RelatedNewsItem[]> {
-  try {
-    const client = getSupabaseClient();
-    const { data, error } = await client
-      .from('news')
-      .select('id, title, category, date, excerpt, image, tag_color')
-      .eq('is_published', true)
-      .neq('id', parseInt(currentId))
-      .order('created_at', { ascending: false })
-      .limit(2);
-
-    if (error) {
-      return [];
-    }
-    return data || [];
-  } catch (error) {
-    console.error('获取相关新闻失败:', error);
-    return [];
-  }
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+export async function generateMetadata({ params }: NewsDetailPageProps) {
   const { id } = await params;
-  const newsItem = await getNewsById(id);
-  if (!newsItem) {
+  const article = getArticleById(id);
+  if (!article) {
     return {
-      title: '新闻未找到',
-      description: '该新闻不存在',
+      title: '文章未找到',
+      description: '该文章不存在',
     };
   }
   return {
-    title: newsItem.title,
-    description: newsItem.excerpt,
+    title: article.title,
+    description: article.excerpt,
   };
 }
 
-export default async function NewsDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const { id } = await params;
-  const newsItem = await getNewsById(id);
-  
-  if (!newsItem) {
+  const article = getArticleById(id);
+
+  if (!article) {
     notFound();
   }
 
-  const relatedNews = await getRelatedNews(id);
+  const relatedNews = getRelatedArticles(id, 2);
 
   return (
-    <div className="flex flex-col">
-      {/* Header */}
-      <section className="py-12 bg-white border-b">
+    <div className="flex flex-col bg-[#F5F7F5] min-h-screen">
+      {/* 返回栏 */}
+      <section className="py-6 bg-white border-b border-[#E8EDE8]">
         <div className="container mx-auto px-4">
-          <Link href="/news">
-            <Button variant="ghost" className="mb-6 text-green-600 hover:text-green-700">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              返回新闻列表
-            </Button>
+          <Link
+            href="/news"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#1A3A2B] hover:text-[#C9A96E] transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            返回品牌动态
           </Link>
         </div>
       </section>
 
-      {/* Article Content */}
-      <article className="py-12 bg-gray-50">
+      {/* 文章主体 */}
+      <article className="flex-1 py-12">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            {/* Article Header */}
-            <Card className="p-8 mb-8">
-              <CardContent className="p-0">
-                <div className="flex items-center justify-between mb-6">
-                  <Badge className={newsItem.tag_color}>{newsItem.category}</Badge>
-                  <div className="flex items-center space-x-4 text-gray-500">
-                    <div className="flex items-center">
-                      <Calendar className="h-4 w-4 mr-2" />
-                      <span className="text-sm">{newsItem.date}</span>
-                    </div>
-                    <span className="text-sm">·</span>
-                    <span className="text-sm">{newsItem.author}</span>
-                  </div>
-                </div>
+          <div className="max-w-3xl mx-auto">
+            {/* 栏目标签 */}
+            <div className="flex items-center justify-center gap-3 text-sm tracking-[0.2em] text-[#C9A96E] mb-6">
+              <span>{article.category}</span>
+              <span className="opacity-60">·</span>
+              <span>{article.subcategory}</span>
+            </div>
 
-                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                  {newsItem.title}
-                </h1>
+            {/* 标题 + 元信息 */}
+            <header className="text-center mb-10">
+              <h1 className="text-3xl md:text-4xl font-extrabold leading-snug tracking-wide text-[#1A3A2B] mb-5">
+                {article.title}
+              </h1>
+              <div className="flex items-center justify-center gap-5 text-sm text-[#8A9A8A] tracking-wide">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-4 w-4" />
+                  {article.date}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <User className="h-4 w-4" />
+                  {article.author}
+                </span>
+              </div>
+            </header>
 
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  {newsItem.excerpt}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Featured Image */}
-            <div className="mb-8 rounded-2xl overflow-hidden">
-              <img
-                src={newsItem.image}
-                alt={newsItem.title}
-                className="w-full h-auto object-cover"
+            {/* 封面 */}
+            <div className="relative w-full overflow-hidden rounded-md bg-[#E8EDE8] mb-12" style={{ aspectRatio: '16 / 9' }}>
+              <Image
+                src={article.cover}
+                alt={article.title}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 768px"
               />
             </div>
 
-            {/* Article Body */}
-            <Card className="p-8 md:p-12">
-              <CardContent className="p-0">
-                <div
-                  className="prose prose-lg max-w-none"
-                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(newsItem.content || '') }}
-                />
-              </CardContent>
-            </Card>
+            {/* 导语 */}
+            <div className="border-t border-b border-[#E8EDE8] py-7 mb-12">
+              <p className="text-base md:text-lg font-medium leading-[1.9] tracking-wide text-[#1A3A2B] text-justify">
+                {article.excerpt}
+              </p>
+            </div>
 
-            {/* Share Section */}
-            <Card className="p-6 mt-8">
-              <CardContent className="p-0">
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center space-x-2 text-gray-600">
-                    <span className="font-semibold">分享到：</span>
-                    <Button variant="outline" size="sm" className="ml-2">
-                      微信
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      微博
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      抖音
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            {/* 正文（结构化区块） */}
+            <NewsArticleBody blocks={article.blocks} />
 
-            {/* Related Articles */}
-            {relatedNews.length > 0 && (
-              <div className="mt-16">
-                <h2 className="text-2xl font-bold text-gray-900 mb-8">相关文章</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {relatedNews.map((item) => (
-                    <Link key={item.id} href={`/news/${item.id}`}>
-                      <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
-                        <CardContent className="p-0">
-                          <img
-                            src={item.image}
-                            alt={item.title}
-                            className="w-full h-48 object-cover rounded-t-lg"
-                          />
-                          <div className="p-6">
-                            <Badge className={`${item.tag_color} mb-3`}>{item.category}</Badge>
-                            <h3 className="text-lg font-bold text-gray-900 mb-2">
-                              {item.title}
-                            </h3>
-                            <p className="text-sm text-gray-600 line-clamp-2">
-                              {item.excerpt}
-                            </p>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* 结语 */}
+            <div className="mt-14 pt-10 border-t border-[#E8EDE8]">
+              <p className="text-[15px] md:text-base leading-[1.9] tracking-wide text-[#3D4A3D] text-justify">
+                {article.conclusion}
+              </p>
+            </div>
+
+            {/* 底部落款 */}
+            <footer className="mt-20 pt-12 border-t border-[#E8EDE8] text-center">
+              <span className="block text-base font-bold tracking-[0.3em] text-[#1A3A2B] mb-2">
+                KALEAH 科栎雅
+              </span>
+              <span className="block text-sm tracking-[0.2em] text-[#B0BDB0]">
+                扎根自然 · 永持初心
+              </span>
+            </footer>
           </div>
         </div>
       </article>
+
+      {/* 相关文章 */}
+      {relatedNews.length > 0 && (
+        <section className="py-16 bg-white border-t border-[#E8EDE8]">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl font-bold text-[#1A3A2B] mb-8 flex items-center">
+                <span className="w-6 h-[3px] bg-[#C9A96E] mr-3.5" aria-hidden="true" />
+                相关文章
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {relatedNews.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/news/${item.id}`}
+                    className="group block overflow-hidden rounded-md bg-[#F5F7F5] shadow-sm hover:shadow-lg transition-shadow"
+                  >
+                    <div className="relative h-44 overflow-hidden">
+                      <Image
+                        src={item.cover}
+                        alt={item.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, 384px"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <div className="flex items-center gap-2 text-xs text-[#8A9A8A] mb-2">
+                        <span>{item.date}</span>
+                        <span className="opacity-60">·</span>
+                        <span>{item.subcategory}</span>
+                      </div>
+                      <h3 className="text-base font-bold text-[#1A3A2B] group-hover:text-[#C9A96E] transition-colors line-clamp-2">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

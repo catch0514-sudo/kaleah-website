@@ -41,7 +41,7 @@ export default function BasesPage() {
               {/* 图片 */}
               <div className="space-y-4">
                 <img
-                  src="/bases/sanqingshan-1.jpg"
+                  src="/bases/base-sanqingshan.jpg"
                   alt="江西三清山山茶油生态园"
                   className="w-full h-80 object-cover rounded-2xl"
                 />
@@ -185,7 +185,7 @@ export default function BasesPage() {
               {/* 图片 */}
               <div className="space-y-4 order-1 lg:order-2">
                 <img
-                  src="/bases/songyuan-1.jpg"
+                  src="/bases/base-songyuan.jpg"
                   alt="东北松原大米基地"
                   className="w-full h-80 object-cover rounded-2xl"
                 />
@@ -215,7 +215,7 @@ export default function BasesPage() {
               {/* 图片 */}
               <div className="space-y-4">
                 <img
-                  src="/bases/gulong-1.jpg"
+                  src="/bases/base-gulong.jpg"
                   alt="东北古龙小米基地"
                   className="w-full h-80 object-cover rounded-2xl"
                 />

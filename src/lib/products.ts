@@ -35,7 +35,7 @@ export const platforms = [
   { name: '京东', icon: '📦', url: 'https://mall.jd.com/index-16881159.html', color: 'from-red-500 to-red-600' },
   { name: '抖音小店', icon: '🎵', url: 'https://haohuo.jinritemai.com/ecommerce/trade/detail/index.html?id=3764168518711509475&origin_type=604', color: 'from-pink-500 to-pink-600' },
   { name: '微信视频号小店', icon: '💬', url: 'https://store.weixin.qq.com/shop/b/2XdPL0z1xPPQEUg', color: 'from-green-500 to-green-600' },
-  { name: '微店', icon: '🏪', url: 'https://k.youshop10.com/lun-qPIk', color: 'from-purple-500 to-purple-600' },
+  { name: '微店', icon: '🏪', url: 'https://weidian.com/?userid=1629509615', color: 'from-purple-500 to-purple-600' },
 ];
 
 // 子分类配置

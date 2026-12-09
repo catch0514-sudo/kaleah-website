@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
             <div className="space-y-2 text-sm">
               <a
-                href="https://k.youshop10.com/lun-qPIk"
+                href="https://h5.weidian.com/m/fxseller/recruitment.html#/home/1629509615"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors"

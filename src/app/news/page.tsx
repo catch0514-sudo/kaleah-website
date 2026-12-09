@@ -1,63 +1,20 @@
-import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Calendar, ArrowRight, Leaf } from "lucide-react";
 import Image from "next/image";
-import { getSupabaseClient } from "@/storage/database/supabase-client";
+import { Leaf } from "lucide-react";
 import NewsSearch from "@/components/news-search";
+import { NEWS_ARTICLES } from "@/lib/news-data";
 
 export const metadata = {
     title: "品牌动态",
     description: "关注科栎雅品牌资讯、企业动态与健康生活指南"
 };
 
-interface NewsItem {
-    id: number;
-    title: string;
-    category: string;
-    date: string;
-    excerpt: string;
-    image: string;
-    tag_color: string;
-}
-
-async function getNews(): Promise<NewsItem[]> {
-    try {
-        const client = getSupabaseClient();
-
-        const { data, error } = await client
-            .from("news")
-            .select("id, title, category, date, excerpt, image, tag_color")
-            .eq("is_published", true)
-            .order("created_at", { ascending: false });
-
-        if (error) {
-            console.error("获取新闻失败:", error);
-            return [];
-        }
-
-        // 📌 格式化日期，去掉 "T"
-        const formattedData = (data || []).map(item => ({
-            ...item,
-            date: item.date ? item.date.split('T')[0] : item.date,
-        }));
-
-        return formattedData;
-    } catch (error) {
-        console.error("获取新闻失败:", error);
-        return [];
-    }
-}
-
-export default async function NewsPage() {
-    const news = await getNews();
+export default function NewsPage() {
+    const news = [...NEWS_ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 
     return (
         <div className="flex flex-col">
-            {}
-            <section
-                className="relative h-[400px] overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-emerald-600">
-                {}
+            {/* Hero 头图 */}
+            <section className="relative h-[400px] overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-emerald-600">
                 <div className="absolute inset-0 flex items-center justify-center opacity-10">
                     <div className="relative w-[600px] h-[600px]">
                         <Image
@@ -68,10 +25,8 @@ export default async function NewsPage() {
                             priority />
                     </div>
                 </div>
-                {}
                 <div
                     className="absolute inset-0 bg-gradient-to-r from-green-900/50 via-transparent to-emerald-900/30"></div>
-                {}
                 <div className="relative container mx-auto px-4 h-full flex items-center">
                     <div className="max-w-3xl text-white space-y-6">
                         <h1 className="text-5xl md:text-6xl font-bold leading-tight drop-shadow-lg">品牌动态</h1>
@@ -80,15 +35,28 @@ export default async function NewsPage() {
                     </div>
                 </div>
             </section>
-            {}
+
+            {/* 新闻列表 */}
             <section className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="max-w-6xl mx-auto">
-                        <NewsSearch initialNews={news} />
+                        <NewsSearch
+                            initialNews={news.map((item) => ({
+                                id: item.id,
+                                title: item.title,
+                                category: item.category,
+                                subcategory: item.subcategory,
+                                date: item.date,
+                                excerpt: item.excerpt,
+                                cover: item.cover,
+                                tagColor: item.tagColor,
+                            }))}
+                        />
                     </div>
                 </div>
             </section>
-            {}
+
+            {/* 订阅区 */}
             <section className="py-16 bg-gradient-to-br from-green-50 to-emerald-50">
                 <div className="container mx-auto px-4">
                     <div className="max-w-3xl mx-auto text-center space-y-6">

@@ -107,7 +107,7 @@ function ProductDetailContent() {
                     <ExternalLink className="h-3 w-3 text-green-400" />
                   </a>
                   <a
-                    href="https://k.youshop10.com/lun-qPIk"
+                    href="https://weidian.com/?userid=1629509615"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center space-x-2 px-4 py-3 rounded-lg border-2 border-purple-200 bg-purple-50 hover:bg-purple-100 hover:border-purple-400 transition-all"

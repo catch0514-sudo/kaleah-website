@@ -7,46 +7,18 @@ import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { ArrowRight, Globe, Calendar, MapPin, Leaf } from 'lucide-react';
 import HeroCarousel from '@/components/hero-carousel';
+import { getLatestArticles } from '@/lib/news-data';
 
-interface NewsItem {
-    id: number;
-    title: string;
-    category: string;
-    date: string;
-    excerpt: string;
-    image: string;
-    tag_color: string;
-}
-
-const STATIC_NEWS: NewsItem[] = [
-    {
-        id: 1,
-        title: '科栎雅与三清山茶油合作社达成战略合作',
-        category: '企业动态',
-        date: '2025-10-30',
-        excerpt: '科栎雅正式与江西三清山茶油种植合作社签署战略合作协议，共同推进山茶油产业标准化、品牌化发展。',
-        image: '/bases/sanqingshan-2.jpg',
-        tag_color: 'bg-green-500',
-    },
-    {
-        id: 2,
-        title: '科栎雅东北粮品基地喜获丰收',
-        category: '产地直击',
-        date: '2025-10-14',
-        excerpt: '科栎雅位于东北平原的粮品基地迎来丰收季，黑土地孕育的优质大米与小米即将上市。',
-        image: '/bases/songyuan-1.jpg',
-        tag_color: 'bg-amber-500',
-    },
-    {
-        id: 3,
-        title: '科栎雅推出全新茶点系列，传承庐山工艺',
-        category: '新品发布',
-        date: '2025-10-30',
-        excerpt: '全新山茶油心茶饼系列正式上线，采用庐山传统工艺精制，融合现代健康理念。',
-        image: '/images/products/tea-cake.png',
-        tag_color: 'bg-orange-500',
-    },
-];
+// 与 /news 列表页同源的 Latest News 数据（移植自小程序品牌动态）
+const STATIC_NEWS = getLatestArticles(3).map((article) => ({
+    id: article.id,
+    title: article.title,
+    category: article.subcategory,
+    date: article.date,
+    excerpt: article.excerpt,
+    image: article.cover,
+    tag_color: article.tagColor,
+}));
 
 // ---------- 产品场景图配置 ----------
 const PRODUCT_SCENES = {
@@ -368,7 +340,7 @@ export default function Home() {
                                         加入科栎雅微店分销计划，零成本创业，轻松分享优质生态食品，赚取专属佣金。
                                     </p>
                                     <a
-                                        href="https://k.youshop10.com/lun-qPIk"
+                                        href="https://h5.weidian.com/m/fxseller/recruitment.html#/home/1629509615"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -423,7 +395,7 @@ export default function Home() {
                                 <div
                                     className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                                     style={{
-                                        backgroundImage: "url('/bases/scy.jpg')",
+                                        backgroundImage: "url('/bases/base-sanqingshan.jpg')",
                                     }}
                                 ></div>
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
@@ -449,7 +421,7 @@ export default function Home() {
                                 <div
                                     className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                                     style={{
-                                        backgroundImage: "url('/bases/dm.jpg')",
+                                        backgroundImage: "url('/bases/base-songyuan.jpg')",
                                     }}
                                 ></div>
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
@@ -474,7 +446,7 @@ export default function Home() {
                                 <div
                                     className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                                     style={{
-                                        backgroundImage: "url('/bases/xm.jpg')",
+                                        backgroundImage: "url('/bases/base-gulong.jpg')",
                                     }}
                                 ></div>
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
